@@ -17,6 +17,9 @@ def register():
         email = request.form["email"].strip().lower()
         password = request.form["password"]
         role = request.form.get("role", "innovator")
+        if role not in {"innovator", "investor"}:
+            flash("Type de compte invalide.", "danger")
+            return redirect(url_for("auth.register"))
 
         first_name = request.form.get("first_name", "").strip()
         last_name = request.form.get("last_name", "").strip()
